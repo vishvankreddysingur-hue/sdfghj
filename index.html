@@ -1,0 +1,365 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flavor Feast</title>
+  <style>
+    :root {
+      --primary: #d94d37;
+      --secondary: #f8e3d8;
+      --dark: #2b1b16;
+      --light: #fff6f0;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(180deg, #fff6f0 0%, #f9ece5 100%);
+      color: #2b1b16;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+      padding: 40px 0;
+    }
+
+    header {
+      display: grid;
+      gap: 24px;
+      align-items: center;
+      grid-template-columns: 1.1fr 0.9fr;
+      padding: 24px 0;
+    }
+
+    .hero-text {
+      max-width: 520px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      margin-bottom: 22px;
+      letter-spacing: -0.05em;
+    }
+
+    p {
+      color: #4a352d;
+      font-size: 1rem;
+      margin-bottom: 26px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 26px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 18px 30px rgba(217, 77, 55, 0.2);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--dark);
+      border: 1px solid rgba(43, 27, 22, 0.12);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.96;
+    }
+
+    .hero-image {
+      display: grid;
+      place-items: center;
+      min-height: 420px;
+      position: relative;
+    }
+
+    .hero-image::before {
+      content: '';
+      position: absolute;
+      width: 90%;
+      height: 90%;
+      border-radius: 42px;
+      background: radial-gradient(circle at top left, rgba(217, 77, 55, 0.28), transparent 40%);
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+
+    .hero-image::after {
+      content: '';
+      position: absolute;
+      width: 80%;
+      height: 80%;
+      border-radius: 52px;
+      background: linear-gradient(180deg, rgba(248, 227, 216, 0.82), transparent 70%);
+      bottom: 0;
+      right: 0;
+      z-index: 1;
+    }
+
+    .food-card {
+      position: relative;
+      width: min(520px, 100%);
+      border-radius: 40px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fff9f4 0%, #ffe4d6 100%);
+      box-shadow: var(--shadow);
+      z-index: 2;
+    }
+
+    .food-card img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .food-card .card-body {
+      padding: 26px;
+    }
+
+    .food-card .card-title {
+      font-size: 1.7rem;
+      margin-bottom: 12px;
+    }
+
+    .food-card .card-text {
+      color: #5b4238;
+      margin-bottom: 20px;
+    }
+
+    .features {
+      display: grid;
+      gap: 18px;
+      margin-top: 40px;
+    }
+
+    .feature {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 18px 22px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(43, 27, 22, 0.08);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--primary);
+      color: white;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .feature-text {
+      font-size: 0.96rem;
+      color: #3f2f2a;
+    }
+
+    .popup {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(43, 27, 22, 0.35);
+      z-index: 50;
+      padding: 24px;
+    }
+
+    .popup.active {
+      display: flex;
+    }
+
+    .popup-card {
+      width: min(460px, 100%);
+      background: #fff;
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    .popup-card h2 {
+      margin-bottom: 16px;
+      color: var(--dark);
+    }
+
+    .popup-card p {
+      margin-bottom: 24px;
+      color: #5e423a;
+    }
+
+    .close-btn {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border-radius: 999px;
+      padding: 14px 18px;
+    }
+
+    footer {
+      margin-top: 48px;
+      border-top: 1px solid rgba(43, 27, 22, 0.1);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      color: #6d5447;
+    }
+
+    @media (max-width: 860px) {
+      header {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image {
+        min-height: 360px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding-top: 12px;
+      }
+
+      header {
+        padding: 12px 0;
+      }
+
+      .container {
+        padding: 0;
+      }
+
+      .food-card {
+        border-radius: 30px;
+      }
+
+      .popup-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <section class="hero-text">
+        <span class="eyebrow">Fresh. Fast. Flavorful.</span>
+        <h1>Welcome to Flavor Feast</h1>
+        <p>We bring handcrafted meals, bold taste, and delicious comfort food to your table. Perfect for family dinners, party platters, and every craving in between.</p>
+        <div class="actions">
+          <button class="btn btn-primary" id="orderBtn">Order Now</button>
+          <button class="btn btn-secondary" id="menuBtn">See Menu</button>
+        </div>
+      </section>
+
+      <div class="hero-image">
+        <article class="food-card">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Delicious plated food" />
+          <div class="card-body">
+            <div class="card-title">Signature Spice Chicken Bowl</div>
+            <p class="card-text">Crispy marinated chicken, roasted vegetables, jasmine rice, and house sauce for a meal that's rich in flavor and comfort.</p>
+          </div>
+        </article>
+      </div>
+    </header>
+
+    <section class="features">
+      <div class="feature">
+        <div class="feature-icon">⭐</div>
+        <div class="feature-text"><strong>Top-quality ingredients</strong> sourced fresh from local farms and kitchen-made sauces.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⏱️</div>
+        <div class="feature-text"><strong>Fast delivery</strong> or pickup ready in minutes, perfect for busy days and hungry nights.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🍽️</div>
+        <div class="feature-text"><strong>Flavor-packed menu</strong> with crowd favorites, seasonal specials, and chef-crafted combos.</div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Flavor Feast · Made for food lovers</span>
+      <span>Contact us: hello@flavorfeast.com</span>
+    </footer>
+  </main>
+
+  <div class="popup" id="popup">
+    <div class="popup-card">
+      <h2>Ready to taste the best?</h2>
+      <p>Visit our menu and choose your favorite meal. Fast, fresh, and made with love.</p>
+      <button class="btn close-btn" id="closePopup">Get Started</button>
+    </div>
+  </div>
+
+  <script>
+    const orderBtn = document.getElementById('orderBtn');
+    const menuBtn = document.getElementById('menuBtn');
+    const popup = document.getElementById('popup');
+    const closePopup = document.getElementById('closePopup');
+
+    orderBtn.addEventListener('click', () => {
+      popup.classList.add('active');
+    });
+
+    menuBtn.addEventListener('click', () => {
+      alert('Check out our menu online for chef favorites, family combos, and daily specials!');
+    });
+
+    closePopup.addEventListener('click', () => {
+      popup.classList.remove('active');
+    });
+
+    popup.addEventListener('click', (event) => {
+      if (event.target === popup) {
+        popup.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>
